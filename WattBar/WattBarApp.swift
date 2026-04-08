@@ -64,7 +64,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         
         guard button.attributedTitle.string != text else { return }
         
-        let color: NSColor = monitor.isCharging
+        let color: NSColor = monitor.isCharging /*|| (monitor.fullyCharged && (monitor.watts ?? 0) < 0.5)*/
             ? NSColor.systemGreen
             : NSColor.controlTextColor
         
@@ -185,9 +185,12 @@ struct PopoverView: View {
         return String(format: "%.1f Wh", wh)
     }
 
-    func timeString(_ hours: Double) -> String {
+    func timeString(_ hours: Double?) -> String {
+        guard let hours, hours.isFinite else { return "--" }
+        
         let h = Int(hours)
         let m = Int((hours.truncatingRemainder(dividingBy: 1)) * 60)
+        
         if h == 0 { return "\(m)m" }
         return "\(h)h \(m)m"
     }

@@ -14,6 +14,7 @@ final class WattMonitor: ObservableObject {
     
     @Published var temperature: Double? = nil
     
+    @Published var fullyCharged: Bool = false
     @Published var isCharging: Bool = false
     
     private let nominalVoltage = 11.40
@@ -23,11 +24,15 @@ final class WattMonitor: ObservableObject {
     private var service: io_service_t = 0
     
     init() {
-         service = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("AppleSmartBattery"))
-         guard service != 0 else { return }
-
-         loop = IONotificationPortCreate(kIOMainPortDefault)
-         guard let loop else { return }
+        for _ in 0..<5 {
+            service = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("AppleSmartBattery"))
+            if service != 0 { break }
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        guard service != 0 else { return }
+        
+        loop = IONotificationPortCreate(kIOMainPortDefault)
+        guard let loop else { return }
 
          source = IONotificationPortGetRunLoopSource(loop).takeUnretainedValue()
          CFRunLoopAddSource(CFRunLoopGetMain(), source, .defaultMode)
@@ -64,8 +69,8 @@ final class WattMonitor: ObservableObject {
         watts = abs(rawWatts)
         
         let externalConnected = dict["ExternalConnected"] as? Bool ?? false
-        let fullyCharged = dict["FullyCharged"] as? Bool ?? false
-        isCharging = externalConnected && !fullyCharged && rawWatts > 0
+        fullyCharged = dict["FullyCharged"] as? Bool ?? false
+        isCharging = externalConnected && rawWatts > 0
         
         if let temp = dict["Temperature"] as? Int {
             temperature = Double(temp) / 100.0
