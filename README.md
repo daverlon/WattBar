@@ -14,16 +14,15 @@ A lightweight macOS menu bar utility to monitor battery wattage in real-time.
 
 ## Installation
 
-1. Download the latest release from the [GitHub Releases](https://github.com/yourusername/yourrepo/releases) page.
-2. Unzip the `.zip` file.
+1. Download the latest release from the [GitHub Releases](https://github.com/daverlon/WattBar/releases/new) page.
 3. Move `WattBar.app` to your Applications folder.
 4. Open the app (macOS may warn about an “unidentified developer” — right-click → Open).
 
 ## Usage
 
-- The app lives in your menu bar.
-- Click the icon for details or to open a settings window (if implemented).
-- To quit, use the menu bar dropdown → Quit.
+- Open app
+- Hover "capacity" to preview battery capacity
+- Tap "temp" to toggle Celcius/Fahrenheit
 
 ## Development
 
